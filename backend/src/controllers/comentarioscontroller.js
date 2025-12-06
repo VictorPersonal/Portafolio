@@ -1,29 +1,35 @@
 const ComentariosModel = require("../models/comentariosmodel");
 
-exports.guardarComentario = (req, res) => {
-    const { correo, comentario } = req.body;
+exports.guardarComentario = async (req, res) => {
+    try {
+        const { correo, comentario } = req.body;
 
-    if (!correo || !comentario) {
-        return res.status(400).json({ mensaje: "Faltan campos obligatorios" });
-    }
-
-    ComentariosModel.crearComentario(correo, comentario, (err, result) => {
-        if (err) {
-            console.error(err);
-            return res.status(500).json({ mensaje: "Error al guardar comentario" });
+        if (!correo || !comentario) {
+            return res.status(400).json({ mensaje: "Faltan campos obligatorios" });
         }
 
-        res.json({ mensaje: "Comentario guardado correctamente", data: result.rows[0] });
-    });
+        // Llamamos al modelo adaptado a Supabase
+        const data = await ComentariosModel.crearComentario(correo, comentario);
+
+        res.json({
+            mensaje: "Comentario guardado correctamente",
+            data: data[0]  // Supabase devuelve un array
+        });
+
+    } catch (error) {
+        console.error("❌ Error al guardar comentario:", error);
+        res.status(500).json({ mensaje: "Error al guardar comentario", error: error.message });
+    }
 };
 
-exports.listarComentarios = (req, res) => {
-    ComentariosModel.obtenerComentarios((err, result) => {
-        if (err) {
-            console.error(err);
-            return res.status(500).json({ mensaje: "Error al obtener comentarios" });
-        }
+exports.listarComentarios = async (req, res) => {
+    try {
+        const data = await ComentariosModel.obtenerComentarios();
 
-        res.json(result.rows);
-    });
+        res.json(data); // Supabase ya devuelve un array limpio
+
+    } catch (error) {
+        console.error("❌ Error al obtener comentarios:", error);
+        res.status(500).json({ mensaje: "Error al obtener comentarios", error: error.message });
+    }
 };

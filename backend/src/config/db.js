@@ -1,13 +1,9 @@
-const { Pool } = require("pg");
-require("dotenv").config({ path: __dirname + "/.env" });
+const { createClient } = require('@supabase/supabase-js');
+require('dotenv').config();
 
-const pool = new Pool({
-    connectionString: process.env.SUPABASE_URL,
-    ssl: { rejectUnauthorized: false }
-});
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_KEY
+);
 
-pool.connect()
-    .then(() => console.log("✅ Conectado a Supabase PostgreSQL"))
-    .catch(err => console.error("❌ Error de conexión:", err));
-
-module.exports = pool;
+module.exports = supabase;

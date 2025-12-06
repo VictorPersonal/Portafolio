@@ -1,15 +1,22 @@
 const express = require("express");
 const cors = require("cors");
-const comentariosRoutes = require("./routes/comentariosroutes");
+require("dotenv").config();
+
+const comentariosRoutes = require("./routes/comentariosroutes.js");
 
 const app = express();
-
 app.use(cors());
 app.use(express.json());
 
+// Ruta base para comentarios
 app.use("/api/comentarios", comentariosRoutes);
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-    console.log(`🚀 Servidor en Render activo en puerto ${PORT}`);
+app.get("/", (req, res) => {
+    res.send("API funcionando correctamente");
+});
+
+
+
+app.listen(process.env.PORT || 4000, () => {
+    console.log(`Servidor corriendo en puerto http://localhost:${process.env.PORT}`);
 });

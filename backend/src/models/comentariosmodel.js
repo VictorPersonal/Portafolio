@@ -1,21 +1,24 @@
-const db = require("../config/db");
+const supabase = require("../config/db");
 
 const ComentariosModel = {
-    crearComentario: (correo, comentario, callback) => {
-        const query = `
-            INSERT INTO comentarios (correo, comentario) 
-            VALUES ($1, $2)
-            RETURNING *;
-        `;
-        db.query(query, [correo, comentario], callback);
+    crearComentario: async (correo, comentario) => {
+        const { data, error } = await supabase
+            .from("comentarios")
+            .insert([{ correo, comentario }])  
+            .select(); // para devolver el registro insertado
+
+        if (error) throw error;
+        return data;
     },
 
-    obtenerComentarios: (callback) => {
-        const query = `
-            SELECT * FROM comentarios 
-            ORDER BY fecha DESC;
-        `;
-        db.query(query, callback);
+    obtenerComentarios: async () => {
+        const { data, error } = await supabase
+            .from("comentarios")
+            .select("*")
+            .order("fecha", { ascending: false });
+
+        if (error) throw error;
+        return data;
     }
 };
 
