@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:4000/api/comentarios";
+const API_URL = "https://portafolio-d5tv.onrender.com/api/comentarios";
 
 // Enviar comentario
 document.getElementById("comentarioForm").addEventListener("submit", async (e) => {

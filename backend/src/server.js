@@ -18,5 +18,5 @@ app.get("/", (req, res) => {
 
 
 app.listen(process.env.PORT || 4000, () => {
-    console.log(`Servidor corriendo en puerto http://localhost:${process.env.PORT}`);
+    console.log(`Servidor corriendo en puerto https://portafolio-d5tv.onrender.com${process.env.PORT}`);
 });
